@@ -1,0 +1,4 @@
+node_modules
+distcoverage
+*.local
+.DS_Store
