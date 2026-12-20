@@ -1,0 +1,11 @@
+.ratingBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(15 17 21 / 85%);
+  color: var(--col-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}

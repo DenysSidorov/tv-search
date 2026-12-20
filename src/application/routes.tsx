@@ -1,5 +1,5 @@
 import type { RouteObject } from 'react-router';
-import { SearchPage } from '@/pages/SearchPage.tsx'
+import { SearchShowsPage } from '@/pages/search-shows/SearchShowsPage.tsx'
 import { ShowDetailsPage } from '@/pages/ShowDetailsPage.tsx';
 import { Layout } from '@/shared/components/Layout/Layout';
 import { NotFoundPage } from '@/pages/NotFoundPage.tsx';
@@ -12,7 +12,7 @@ export const routes: RouteObject[] = [
             {
                 errorElement: <NotificationErrorBlock />,
                 children: [
-                    { index: true, element: <SearchPage /> },
+                    { index: true, element: <SearchShowsPage /> },
                     { path: 'shows/:showId', element: <ShowDetailsPage /> },
                     { path: '*', element: <NotFoundPage /> },
                 ],
