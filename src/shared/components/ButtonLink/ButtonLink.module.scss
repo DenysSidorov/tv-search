@@ -1,0 +1,16 @@
+.buttonLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--col-border);
+  border-radius: 6px;
+  background: var(--col-surface);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 150ms ease;
+
+  &:hover {
+    background: var(--col-border);
+  }
+}

@@ -1,0 +1,45 @@
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 32px 24px;
+  border: 1px solid var(--col-border);
+  border-radius: 16px;
+  background: var(--col-surface);
+  text-align: center;
+}
+
+.title {
+  color: #ff7a7a;
+  font-size: 1.25rem;
+}
+
+.message {
+  color: var(--col-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.retryButton {
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--col-accent);
+  color: var(--col-bg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 150ms ease;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
