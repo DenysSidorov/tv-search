@@ -4,9 +4,6 @@ import styles from './Layout.module.scss';
 export function Layout() {
   return (
     <div className={styles.layout}>
-      <a className={styles.skipLink} href="#main-content">
-        Skip to content
-      </a>
 
       <header className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
