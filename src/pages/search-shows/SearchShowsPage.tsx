@@ -1,14 +1,13 @@
 import {LoadingIndicator} from '@/shared/components/LoadingIndicator/LoadingIndicator';
-import {SearchInput} from '@/shared/components/SearchInput/SearchInput.tsx';
+import {ShowSearchInput} from '@/features/search-show/components/show-search-input/ShowSearchInput';
 import {SearchResults} from '@/features/search-show/components/search-results/SearchResults';
 import styles from './SearchShowsPage.module.scss';
 import {useSearchQuery} from '@/features/search-show/hooks/useSearchQuery';
 import {useShowSearch} from '@/features/search-show/hooks/useShowSearch';
 
 export const SearchShowsPage = () => {
-    const {query, inputValue, setInputValue, submit} = useSearchQuery();
-    const search = useShowSearch(query);
-
+    const {query, setQuery} = useSearchQuery();
+    const showsQuery = useShowSearch(query);
 
     return (
         <div className={styles.page}>
@@ -16,18 +15,12 @@ export const SearchShowsPage = () => {
 
             <section className={styles.hero}>
                 <h1 className={styles.heading}>Find your next show</h1>
-                <SearchInput
-                    value={inputValue}
-                    onChange={setInputValue}
-                    onSubmit={submit}
-                    placeholder='Search by title, e.g. Breaking Bad'
-                    label='Search TV shows'
-                />
+                <ShowSearchInput query={query} onSearch={setQuery}/>
             </section>
 
             <div className="container">
-                <LoadingIndicator isLoading={search.isFetching}/>
-                <SearchResults query={query} search={search}/>
+                <LoadingIndicator isLoading={showsQuery.isFetching}/>
+                <SearchResults query={query} showsQuery={showsQuery}/>
             </div>
         </div>
     );

@@ -10,10 +10,11 @@ import styles from './SearchResults.module.scss';
 
 interface SearchResultsProps {
   query: string;
-  search: UseQueryResult<Show[]>;
+  showsQuery: UseQueryResult<Show[]>;
 }
 
-export function SearchResults({ query, search }: SearchResultsProps) {
+export function SearchResults({ query, showsQuery }: SearchResultsProps) {
+  const { data, isPending, isError, error, isPlaceholderData, refetch } = showsQuery;
   if (!query) {
     return (
       <EmptyState
@@ -25,22 +26,20 @@ export function SearchResults({ query, search }: SearchResultsProps) {
     );
   }
 
-  const hasOnlyStaleEmptyResults = search.isPlaceholderData && search.data.length === 0;
-  if (search.isPending || hasOnlyStaleEmptyResults) return <ShowGridSkeleton />;
+  const hasOnlyStaleEmptyResults = isPlaceholderData && data.length === 0;
+  if (isPending || hasOnlyStaleEmptyResults) return <ShowGridSkeleton />;
 
-  if (search.isError) {
+  if (isError) {
     return (
       <ErrorState
         title="Couldn't load search results"
-        message={getErrorMessage(search.error)}
-        onRetry={() => void search.refetch()}
+        message={getErrorMessage(error)}
+        onRetry={() => void refetch()}
       />
     );
   }
 
-  const shows = search.data;
-
-  if (shows.length === 0) {
+  if (data.length === 0) {
     return (
       <EmptyState
         title={`No shows found for “${query}”`}
@@ -52,10 +51,10 @@ export function SearchResults({ query, search }: SearchResultsProps) {
   return (
     <section aria-labelledby="results-heading">
       <h2 id="results-heading" className={styles.heading}>
-        {shows.length === 1 ? '1 result' : `${shows.length} results`}
-        {!search.isPlaceholderData && ` for “${query}”`}
+        {data.length === 1 ? '1 result' : `${data.length} results`}
+        {!isPlaceholderData && ` for “${query}”`}
       </h2>
-      <ShowGrid shows={shows} isStale={search.isPlaceholderData} />
+      <ShowGrid shows={data} isStale={isPlaceholderData} />
     </section>
   );
 }

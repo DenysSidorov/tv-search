@@ -1,15 +1,15 @@
-import type { FormEvent } from 'react';
+import { useId, type ComponentPropsWithRef, type FormEvent } from 'react';
+import clsx from 'clsx';
 import styles from './SearchInput.module.scss';
 
-interface SearchInputProps {
-  value: string;
-  onChange: (value: string) => void;
-  onSubmit: () => void;
+type SearchInputProps = Omit<ComponentPropsWithRef<'input'>, 'id' | 'type' | 'onSubmit'> & {
   label: string;
-  placeholder: string;
-}
+  onSubmit: () => void;
+};
 
-export function SearchInput({ value, onChange, onSubmit, placeholder, label }: SearchInputProps) {
+export function SearchInput({ label, onSubmit, className, ...inputProps }: SearchInputProps) {
+  const id = useId();
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onSubmit();
@@ -17,19 +17,17 @@ export function SearchInput({ value, onChange, onSubmit, placeholder, label }: S
 
   return (
     <form role="search" className={styles.form} onSubmit={handleSubmit}>
-      <label htmlFor="show-search" className="visually-hidden">
-          {label}
+      <label htmlFor={id} className="visually-hidden">
+        {label}
       </label>
       <input
-        id="show-search"
-        className={styles.input}
+        id={id}
         type="search"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
+        className={clsx(styles.input, className)}
         autoComplete="off"
         enterKeyHint="search"
         spellCheck={false}
+        {...inputProps}
       />
     </form>
   );
