@@ -1,7 +1,7 @@
 import { createSearchParams } from 'react-router';
 import { ButtonLink } from '@/shared/components/ButtonLink/ButtonLink';
 import styles from './SearchSuggestions.module.scss';
-import {SEARCH_PARAM, SUGGESTED_QUERIES} from "@/application/constants.ts";
+import { SEARCH_PARAM, SUGGESTED_QUERIES } from '@/application/constants.ts';
 
 export function SearchSuggestions() {
   return (

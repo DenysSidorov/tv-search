@@ -9,9 +9,9 @@ export function useSearchQuery() {
     setSearchParams(
       (params) => {
         if (value) {
-            params.set(SEARCH_PARAM, value);
+          params.set(SEARCH_PARAM, value);
         } else {
-            params.delete(SEARCH_PARAM);
+          params.delete(SEARCH_PARAM);
         }
         return params;
       },

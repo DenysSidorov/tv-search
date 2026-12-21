@@ -1,6 +1,6 @@
 import axios from 'axios';
 import type { SearchResult, Show } from './types';
-import {BASE_URL, REQUEST_TIMEOUT} from "@/application/constants.ts";
+import { BASE_URL, REQUEST_TIMEOUT } from '@/application/constants.ts';
 
 export const api = axios.create({ baseURL: BASE_URL, timeout: REQUEST_TIMEOUT });
 

@@ -1,5 +1,5 @@
 import styles from './RatingBadge.module.scss';
-import clsx from "clsx";
+import clsx from 'clsx';
 
 interface RatingBadgeProps {
   rating: number;

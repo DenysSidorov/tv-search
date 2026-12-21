@@ -1,5 +1,5 @@
 import type { UseQueryResult } from '@tanstack/react-query';
-import type {Show} from "@/api/types.ts";
+import type { Show } from '@/api/types.ts';
 import { EmptyState } from '@/shared/components/EmptyState/EmptyState';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { getErrorMessage } from '@/shared/utils/errorMessage';

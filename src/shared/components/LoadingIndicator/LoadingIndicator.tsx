@@ -1,5 +1,5 @@
 import styles from './LoadingIndicator.module.scss';
-import {useIsSlow} from "@/shared/hooks/useSlow.tsx";
+import { useIsSlow } from '@/shared/hooks/useSlow.tsx';
 
 interface LoadingIndicatorProps {
   isLoading: boolean;
