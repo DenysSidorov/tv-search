@@ -1,18 +1,18 @@
-import { isAxiosError } from 'axios';
+import { isAxiosError, AxiosError } from 'axios';
 
 export function isNotFoundError(error: unknown): boolean {
   return isAxiosError(error) && error.response?.status === 404;
 }
 
 export function isTimeoutError(error: unknown): boolean {
-  return isAxiosError(error) && error.code === 'ECONNABORTED';
+  return isAxiosError(error) && error.code === AxiosError.ECONNABORTED;
 }
 
 export function getErrorMessage(error: unknown): string {
   if (!isAxiosError(error)) return 'Something went wrong. Please try again.';
 
   if (error.response) {
-    return 'The TV show service is having problems. Please try again later.';
+    return 'The TV-SHOW API is having problems. Please try again later.';
   }
   if (isTimeoutError(error)) {
     return 'The request took too long. Your connection may be slow, please try again.';

@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { searchShows } from '@/api/tvmaze';
+import { searchShows } from '@/api/api.ts';
 
 export function useShowSearch(query: string) {
   return useQuery({
