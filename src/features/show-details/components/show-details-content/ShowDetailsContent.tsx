@@ -10,7 +10,7 @@ import { MainDescriptionShow } from '@/features/show-details/components/main-des
 import { useShowDetails } from '../../hooks/useShowDetails.ts';
 import styles from './ShowDetailsContent.module.scss';
 
-export function ShowDetailsContent({ showId }: { showId: string }) {
+export function ShowDetailsContent({ showId }: { showId: number }) {
   const details = useShowDetails(showId);
 
   if (isNotFoundError(details.error)) return <ShowNotFound />;
