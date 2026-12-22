@@ -4,7 +4,6 @@ import styles from './Layout.module.scss';
 export function Layout() {
   return (
     <div className={styles.layout}>
-
       <header className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
           <Link to="/" className={styles.logo}>

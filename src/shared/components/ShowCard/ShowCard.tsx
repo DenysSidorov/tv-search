@@ -2,10 +2,7 @@ import { Link } from 'react-router';
 import type { Show } from '@/api/types';
 import { Poster } from '@/shared/components/Poster/Poster';
 import { RatingBadge } from '@/shared/components/RatingBadge/RatingBadge';
-import {
-  getShowPath,
-  type ShowDetailsNavigationState,
-} from '@/shared/utils/navigationState.ts';
+import { getShowPath, type ShowDetailsNavigationState } from '@/shared/utils/navigationState.ts';
 import styles from './ShowCard.module.scss';
 
 interface ShowCardProps {
