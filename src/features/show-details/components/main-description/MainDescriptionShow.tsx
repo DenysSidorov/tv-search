@@ -14,6 +14,15 @@ export function MainDescriptionShow({ show }: MainDescriptionShowProps) {
   const endYear = show.ended?.slice(0, 4);
   const runtime = show.runtime ?? show.averageRuntime;
 
+  function getPeriod(): string {
+    if (startYear && endYear && startYear !== endYear) {
+      return `${startYear}–${endYear}`;
+    } else if (startYear) {
+      return `${startYear}`;
+    }
+    return '';
+  }
+
   return (
     <section className={clsx('container', styles.hero)}>
       <Poster
@@ -28,12 +37,7 @@ export function MainDescriptionShow({ show }: MainDescriptionShowProps) {
         <h1 className={styles.title}>{show.name}</h1>
 
         <p className={styles.meta}>
-          {startYear && (
-            <span>
-              {startYear}
-              {endYear && `–${endYear}`}
-            </span>
-          )}
+          <span>{getPeriod()}</span>
           {runtime ? <span>{runtime} min</span> : null}
         </p>
 
