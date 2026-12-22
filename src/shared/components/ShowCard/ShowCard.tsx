@@ -5,7 +5,7 @@ import { RatingBadge } from '@/shared/components/RatingBadge/RatingBadge';
 import {
   getShowPath,
   type ShowDetailsNavigationState,
-} from '@/features/show-details/navigationState';
+} from '@/shared/utils/navigationState.ts';
 import styles from './ShowCard.module.scss';
 
 interface ShowCardProps {

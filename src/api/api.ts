@@ -9,7 +9,7 @@ export async function searchShows(query: string, signal: AbortSignal): Promise<S
   return data.map((result) => result.show);
 }
 
-export async function getShowDetails(id: number, signal: AbortSignal): Promise<Show> {
+export async function getShowDetails(id: string, signal: AbortSignal): Promise<Show> {
   const { data } = await api.get<Show>(`/shows/${id}`, { params: { embed: 'cast' }, signal });
   return data;
 }

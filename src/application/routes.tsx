@@ -1,6 +1,6 @@
 import type { RouteObject } from 'react-router';
 import { SearchShowsPage } from '@/pages/search-shows/SearchShowsPage.tsx';
-import { ShowDetailsPage } from '@/pages/ShowDetailsPage.tsx';
+import { ShowDetailsPage } from '@/pages/show-details/ShowDetailsPage.tsx';
 import { Layout } from '@/shared/components/Layout/Layout';
 import { NotFoundPage } from '@/pages/NotFoundPage.tsx';
 import { NotificationErrorBlock } from '@/shared/components/NotificationErrorBlock/NotificationErrorBlock.tsx';

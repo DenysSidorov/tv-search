@@ -1,0 +1,59 @@
+import type { Show } from '@/api/types';
+import { Poster } from '@/shared/components/Poster/Poster';
+import { RatingBadge } from '@/shared/components/RatingBadge/RatingBadge';
+import styles from './MainDescriptionShow.module.scss';
+
+interface MainDescriptionShowProps {
+  show: Show;
+}
+
+export function MainDescriptionShow({ show }: MainDescriptionShowProps) {
+  const startYear = show.premiered?.slice(0, 4);
+  const endYear = show.ended?.slice(0, 4);
+  const runtime = show.runtime ?? show.averageRuntime;
+
+  return (
+    <section className={`container ${styles.hero}`}>
+      <Poster
+        className={styles.poster}
+        src={show.image?.original}
+        alt={`${show.name} poster`}
+        eager
+      />
+
+      <div className={styles.info}>
+        <h1 className={styles.title}>
+          {show.name}
+        </h1>
+
+        <p className={styles.meta}>
+          {startYear && (
+            <span>
+              {startYear}
+              {endYear && `–${endYear}`}
+            </span>
+          )}
+          {runtime ? <span>{runtime} min</span> : null}
+        </p>
+
+        {show.rating.average !== null && <RatingBadge rating={show.rating.average} />}
+
+        {show.genres.length > 0 && (
+          <ul className={styles.genres} aria-label="Genres">
+            {show.genres.map((genre) => (
+              <li key={genre} className={styles.genre}>
+                {genre}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {show.summary ? (
+          <div className={styles.summary}>{show.summary}</div>
+        ) : (
+          <p className={styles.summary}>No description available.</p>
+        )}
+      </div>
+    </section>
+  );
+}

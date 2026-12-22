@@ -1,0 +1,46 @@
+.heading {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+}
+
+.list {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 8px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+
+  @media (min-width: 900px) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    overflow-x: visible;
+  }
+}
+
+.member {
+  flex: 0 0 120px;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.photo {
+  margin-bottom: 8px;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.character {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

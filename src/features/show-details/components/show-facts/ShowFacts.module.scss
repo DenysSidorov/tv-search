@@ -1,0 +1,41 @@
+.heading {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.fact {
+  flex: 0 0 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--col-surface);
+
+  @media (min-width: 600px) {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+
+  @media (min-width: 1200px) {
+    flex-basis: calc((100% - 3 * 12px) / 4);
+  }
+
+  dt {
+    color: var(--col-text-muted);
+    font-size: 0.875rem;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: var(--col-accent);
+  }
+}
