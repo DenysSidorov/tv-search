@@ -22,7 +22,7 @@ export function ShowCard({ show, backTo }: ShowCardProps) {
     <li className={styles.card}>
       <Link to={getShowPath(show.id)} state={navigationState} className={styles.link}>
         <div className={styles.posterWrapper}>
-          <Poster src={show.image?.medium} alt="" />
+          <Poster image={show.image} alt="" />
           {show.rating.average !== null && (
             <RatingBadge className={styles.rating} rating={show.rating.average} />
           )}

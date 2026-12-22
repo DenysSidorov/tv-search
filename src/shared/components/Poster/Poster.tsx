@@ -1,32 +1,36 @@
+import clsx from 'clsx';
 import styles from './Poster.module.scss';
+import type { Image } from '@/api/types.ts';
 
 interface PosterProps {
-  src: string | undefined;
+  image: Image | null;
   alt: string;
   eager?: boolean;
   className?: string;
+  large?: boolean;
 }
 
-export function Poster({ src, alt, eager = false, className }: PosterProps) {
-  const classNames = [styles.poster, className].filter(Boolean).join(' ');
-
-  if (!src) {
+export function Poster({ image, alt, large = false, eager = false, className }: PosterProps) {
+  if (!image) {
     const accessibilityProps = alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true };
     return (
-      <div className={`${classNames} ${styles.placeholder}`} {...accessibilityProps}>
+      <div className={clsx(styles.poster, styles.placeholder, className)} {...accessibilityProps}>
         <span aria-hidden="true">No image</span>
       </div>
     );
   }
 
   return (
-    <img
-      className={classNames}
-      src={src}
-      alt={alt}
-      width={210}
-      height={295}
-      loading={eager ? 'eager' : 'lazy'}
-    />
+    <picture className={clsx(styles.picture, className)}>
+      {large && <source media="(min-width: 900px)" srcSet={image.original} />}
+      <img
+        className={styles.poster}
+        src={image.medium}
+        alt={alt}
+        width={210}
+        height={295}
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    </picture>
   );
 }

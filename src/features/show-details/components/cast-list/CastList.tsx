@@ -19,7 +19,7 @@ export function CastList({ cast }: CastListProps) {
       <ul className={styles.list}>
         {cast.slice(0, MAX_CAST_MEMBERS).map(({ person, character }) => (
           <li key={`${person.id}-${character.id}`} className={styles.member}>
-            <Poster src={person.image?.medium} alt="" className={styles.photo} />
+            <Poster image={person.image} alt="" className={styles.photo} />
             <p className={styles.name}>{person.name}</p>
             <p className={styles.character}>{character.name}</p>
           </li>

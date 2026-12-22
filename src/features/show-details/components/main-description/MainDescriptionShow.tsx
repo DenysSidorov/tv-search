@@ -3,6 +3,7 @@ import DOMPurify from 'dompurify';
 import { Poster } from '@/shared/components/Poster/Poster';
 import { RatingBadge } from '@/shared/components/RatingBadge/RatingBadge';
 import styles from './MainDescriptionShow.module.scss';
+import clsx from 'clsx';
 
 interface MainDescriptionShowProps {
   show: Show;
@@ -14,12 +15,13 @@ export function MainDescriptionShow({ show }: MainDescriptionShowProps) {
   const runtime = show.runtime ?? show.averageRuntime;
 
   return (
-    <section className={`container ${styles.hero}`}>
+    <section className={clsx('container', styles.hero)}>
       <Poster
         className={styles.poster}
-        src={show.image?.medium}
+        image={show.image}
         alt={`${show.name} poster`}
         eager
+        large
       />
 
       <div className={styles.info}>

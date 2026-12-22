@@ -25,5 +25,3 @@ export const SearchShowsPage = () => {
     </div>
   );
 };
-
-export default SearchShowsPage;
