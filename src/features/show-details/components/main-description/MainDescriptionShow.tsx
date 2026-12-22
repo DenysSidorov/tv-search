@@ -17,7 +17,7 @@ export function MainDescriptionShow({ show }: MainDescriptionShowProps) {
     <section className={`container ${styles.hero}`}>
       <Poster
         className={styles.poster}
-        src={show.image?.original}
+        src={show.image?.medium}
         alt={`${show.name} poster`}
         eager
       />

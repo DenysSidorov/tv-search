@@ -2,7 +2,7 @@ import type { UseQueryResult } from '@tanstack/react-query';
 import type { Show } from '@/api/types.ts';
 import { EmptyState } from '@/shared/components/EmptyState/EmptyState';
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
-import { getErrorMessage } from '@/shared/utils/errorMessage';
+import { getErrorMessage } from '@/api/errorMessage.ts';
 import { SearchSuggestions } from '../suggestions/SearchSuggestions.tsx';
 import { ShowGrid } from '../show-grid/ShowGrid.tsx';
 import { ShowGridSkeleton } from '../skeketons/ShowGridSkeleton';

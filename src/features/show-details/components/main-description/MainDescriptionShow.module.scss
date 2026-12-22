@@ -41,7 +41,7 @@
 }
 
 .meta {
-  color: var(--color-text-muted);
+  color: var(--col-text-muted);
 
   span + span::before {
     content: ' · ';
@@ -60,7 +60,7 @@
 .genre {
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--col-surface);
   font-size: 0.875rem;
 }
 

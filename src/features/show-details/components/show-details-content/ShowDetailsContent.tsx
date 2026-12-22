@@ -1,7 +1,7 @@
 import { ErrorState } from '@/shared/components/ErrorState/ErrorState';
 import { LoadingIndicator } from '@/shared/components/LoadingIndicator/LoadingIndicator';
-import { getErrorMessage, isNotFoundError } from '@/shared/utils/errorMessage.ts';
-import { BackLink } from '@/features/show-details/components/BackLink.tsx';
+import { getErrorMessage, isNotFoundError } from '@/api/errorMessage.ts';
+import { BackLink } from '@/features/show-details/components/back-link/BackLink.tsx';
 import { CastList } from '@/features/show-details/components/cast-list/CastList.tsx';
 import { ShowDetailsSkeleton } from '@/features/show-details/components/details-skeleton/ShowDetailsSkeleton.tsx';
 import { ShowFacts } from '@/features/show-details/components/show-facts/ShowFacts.tsx';

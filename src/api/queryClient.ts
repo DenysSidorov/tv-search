@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
-import { isNotFoundError, isTimeoutError } from '@/shared/utils/errorMessage.ts';
+import { isNotFoundError, isTimeoutError } from '@/api/errorMessage.ts';
 import { MAX_RETRIES_CONNECTION, STALE_TIME_MS } from '@/application/constants.ts';
 
 export function shouldRetry(failureCount: number, error: Error): boolean {
