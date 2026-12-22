@@ -1,4 +1,5 @@
 import type { Show } from '@/api/types';
+import DOMPurify from 'dompurify';
 import { Poster } from '@/shared/components/Poster/Poster';
 import { RatingBadge } from '@/shared/components/RatingBadge/RatingBadge';
 import styles from './MainDescriptionShow.module.scss';
@@ -22,9 +23,7 @@ export function MainDescriptionShow({ show }: MainDescriptionShowProps) {
       />
 
       <div className={styles.info}>
-        <h1 className={styles.title}>
-          {show.name}
-        </h1>
+        <h1 className={styles.title}>{show.name}</h1>
 
         <p className={styles.meta}>
           {startYear && (
@@ -49,7 +48,10 @@ export function MainDescriptionShow({ show }: MainDescriptionShowProps) {
         )}
 
         {show.summary ? (
-          <div className={styles.summary}>{show.summary}</div>
+          <div
+            className={styles.summary}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(show.summary) }}
+          />
         ) : (
           <p className={styles.summary}>No description available.</p>
         )}
